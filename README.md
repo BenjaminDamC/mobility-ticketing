@@ -81,7 +81,7 @@ evidence, and per-topic run/verify instructions — in [`docs/CA2.md`](docs/CA2.
 | Topic | Week | Status |
 |---|---|---|
 | NoSQL — MongoDB journey search | W40 | ✅ `database/mongodb/lecture05/` |
-| Key-value store — Redis cache | W41 | todo |
+| Key-value store — Redis cache | W41 | ✅ `database/redis/lecture06/` |
 | Database design optimization | W43 | todo |
 | Query optimization | W44 | todo |
 | Transactions | W45 | todo |
