@@ -1,0 +1,36 @@
+# MobilityTicketing — Docker services for CA#2 (W40 MongoDB, W41 Redis).
+# PostgreSQL stays local (plain psql, as in CA#1); MongoDB + Redis run here.
+services:
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mobility-mongo:/data/db
+      - ./database/mongodb:/scripts:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mongosh",
+          "--quiet",
+          "--eval",
+          "quit(db.runCommand({ping:1}).ok ? 0 : 1)",
+        ]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  mobility-mongo:
