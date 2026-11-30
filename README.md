@@ -68,3 +68,20 @@ is not race-safe. Two purchases at the same instant can both read "40 seats,
 stop that. What we would check next is whether the purchase path can interleave
 like that in practice, and if so, lock the trip row before incrementing
 reserved seats.
+
+---
+
+## Compulsory Assignment #2 (W48)
+
+Finalises the weekly labs from W40–W45 on top of the CA#1 model. PostgreSQL
+stays the source of truth; MongoDB (W40) and Redis (W41) run in Docker
+(`docker compose up -d`, see `compose.yaml`). Full write-up — design decisions,
+evidence, and per-topic run/verify instructions — in [`docs/CA2.md`](docs/CA2.md).
+
+| Topic | Week | Status |
+|---|---|---|
+| NoSQL — MongoDB journey search | W40 | ✅ `database/mongodb/lecture05/` |
+| Key-value store — Redis cache | W41 | todo |
+| Database design optimization | W43 | todo |
+| Query optimization | W44 | todo |
+| Transactions | W45 | todo |
