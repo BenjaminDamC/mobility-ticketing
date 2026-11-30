@@ -77,7 +77,32 @@ seats, all cases PASS), `validation.js` (two code-121 rejections), `search_bug.j
 
 ---
 
-## Topic 2 — Redis cache (W41) — *todo*
+## Topic 2 — Redis key-value cache (W41)
+
+**What it does:** a cache-aside Redis layer (`database/redis/lecture06/CacheLab/`)
+in front of the MongoDB journey search. A `CachedJourneySearch` checks Redis
+first and only hits MongoDB on a miss or an invalid entry; empty results are
+cached too.
+
+**Files:**
+
+| File | What it shows |
+|---|---|
+| `CacheLab/CachedJourneySearch.cs` | cache-aside wrapper: key building, hit/miss/invalid, 20s TTL, failure handling |
+| `CacheLab/MongoJourneySearch.cs` | the uncached MongoDB search (call counter + delay hook) |
+| `CacheLab/Program.cs` | key-function checks + repeat/empty/concurrency demo |
+| `decrement_if_positive.lua` | atomic seat-counter (check + decrement in one script) |
+| `docs/evidence/lecture06/README.md` | full test observations + "what belongs in Redis" |
+
+**Key decisions:**
+1. **The key captures all five inputs + a version** (`search:LAB06:v2:city:from:to:start:end`,
+   UTC instants, escaped IDs). An incomplete key (route-pair only) would serve one
+   time window's result to another — the "wrong key" failure.
+2. **Cache-aside with TTL, not a write-through cache.** The app checks Redis,
+   falls back to MongoDB, and stores the JSON with a TTL; an empty result is a
+   valid cache entry. `docs/evidence/lecture06/README.md` records the
+   miss→hit, empty-result, expiry, invalid-value, cancellation/staleness,
+   Redis-down and cache-stampede observations.
 
 ## Topic 3 — Design optimization (W43) — *todo*
 
