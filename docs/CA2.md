@@ -121,6 +121,18 @@ CQRS, deliberate loading/projection, and the current-vs-preserved split.
 Tests: **Acceptance 38/38 · Student 4/4 · Starter 9/9**. Measurements + design in
 `docs/design.md` and `docs/evidence/lecture07/README.md`.
 
-## Topic 4 — Query optimization (W44) — *todo*
+## Topic 4 — Query optimization (W44)
+
+**What it does:** optimizes the departure search in `lab08.trips`
+(`database/postgres/lecture08/`). The baseline's day predicate
+`(scheduled_departure_utc AT TIME ZONE 'UTC')::date = …` is non-sargable; the
+candidate rewrites it as a half-open range, and a composite index
+`(route_id, scheduled_departure_utc)` makes the query an index range scan that
+stops at `LIMIT`.
+
+Measured (5 runs each): R-0 drops **~40 ms → ~0.3 ms (~150×)**, R-7
+**~16 ms → ~0.2 ms**. `check` passes (identical rows incl. boundary cases).
+Partitioning (monthly `validations_by_month`) prunes date-range reads to one
+partition but not `ticket_id` lookups. Full write-up: `docs/evidence/lecture08.md`.
 
 ## Topic 5 — Transactions (W45) — *todo*
