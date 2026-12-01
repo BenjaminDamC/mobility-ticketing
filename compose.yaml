@@ -70,6 +70,16 @@ services:
       LAB_TEST_CONNECTION: Host=postgres;Database=mobility_l07_test;Username=${POSTGRES_USER:-mobility};Password=${POSTGRES_PASSWORD:-mobility}
     volumes: ["./docs/evidence/lecture07:/evidence"]
 
+  # W44 lecture 08 — query optimization (departure search / partitioning).
+  postgres-l08:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: mobility_l08
+      POSTGRES_USER: mobility
+      POSTGRES_PASSWORD: mobility
+    volumes:
+      - ./database/postgres/lecture08:/lab:ro
+
 volumes:
   mobility-mongo:
   labdata:
