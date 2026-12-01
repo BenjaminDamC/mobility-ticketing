@@ -104,7 +104,22 @@ cached too.
    miss→hit, empty-result, expiry, invalid-value, cancellation/staleness,
    Redis-down and cache-stampede observations.
 
-## Topic 3 — Design optimization (W43) — *todo*
+## Topic 3 — Database design optimization (W43)
+
+**What it does:** a .NET 8 / EF Core app (`src/MobilityTicketing.Lecture07/`)
+implementing a live route board, saved dispatch plans and booking commands —
+CQRS, deliberate loading/projection, and the current-vs-preserved split.
+
+- **Live board** (`ReadOverviewAsync`) — one projected query (count + earliest
+  Scheduled departure as scalar subqueries); 1 read / 0 entities at any size.
+- **Commands** — cancel / rename / book / publish, each in a transaction with an
+  advisory lock; booking and cancellation lock the trip row (`FOR UPDATE`).
+- **Published plans** — `lab07.snapshots` (`database/postgres/lecture07/03-read-model.sql`)
+  stores the displayed rows + window + time as JSON, so later changes don't rewrite
+  a published plan.
+
+Tests: **Acceptance 38/38 · Student 4/4 · Starter 9/9**. Measurements + design in
+`docs/design.md` and `docs/evidence/lecture07/README.md`.
 
 ## Topic 4 — Query optimization (W44) — *todo*
 
