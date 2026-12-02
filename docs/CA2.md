@@ -135,4 +135,10 @@ Measured (5 runs each): R-0 drops **~40 ms → ~0.3 ms (~150×)**, R-7
 Partitioning (monthly `validations_by_month`) prunes date-range reads to one
 partition but not `ticket_id` lookups. Full write-up: `docs/evidence/lecture08.md`.
 
-## Topic 5 — Transactions (W45) — *todo*
+## Topic 5 — Transactions (W45)
+
+**What it does:** the `lab09.book` function (`database/postgres/lecture09/`) books
+a seat atomically — `FOR UPDATE` lock on the trip row, seat-increment + booking
+insert in one transaction, idempotent replays, and clean rejections. Concurrency
+evidence in `demo-concurrency.sh` (safe) and `demo-unsafe.sh` (the oversell it
+prevents). Full write-up: `docs/evidence/lecture09.md`.

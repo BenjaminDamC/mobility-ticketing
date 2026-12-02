@@ -84,4 +84,4 @@ evidence, and per-topic run/verify instructions — in [`docs/CA2.md`](docs/CA2.
 | Key-value store — Redis cache | W41 | ✅ `database/redis/lecture06/` |
 | Database design optimization | W43 | ✅ `src/MobilityTicketing.Lecture07/` |
 | Query optimization | W44 | ✅ `database/postgres/lecture08/` |
-| Transactions | W45 | todo |
+| Transactions | W45 | ✅ `database/postgres/lecture09/` |
